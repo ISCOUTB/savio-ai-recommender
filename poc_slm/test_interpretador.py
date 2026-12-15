@@ -243,9 +243,11 @@ def main() -> int:
             fallos.append(f"el nombre del modelo GGUF no es valido: {nombre}")
 
     caso("el Modelfile fija CPU, ChatML, temperatura y stop")
-    modelfile = ig.construir_modelfile(Path("C:/modelos/savio-e3-q4km.gguf"))
+    # Ruta absoluta en cualquier sistema: C:/modelos/... en Windows, /modelos/... en Linux
+    ruta_gguf = Path(RAIZ.anchor) / "modelos" / "savio-e3-q4km.gguf"
+    modelfile = ig.construir_modelfile(ruta_gguf)
     for fragmento in (
-        "FROM C:/modelos/savio-e3-q4km.gguf",
+        f"FROM {ruta_gguf.as_posix()}",
         "TEMPLATE",
         "PARAMETER num_gpu 0",
         "<|im_start|>system",
