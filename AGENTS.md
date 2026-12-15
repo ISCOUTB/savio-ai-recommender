@@ -66,7 +66,18 @@ python poc_slm/interpretador.py --perfil perfiles/brutos/ejemplo-perfil-bruto-do
 
 ### Demo de Entrega 3
 
-El guion oficial de E3-10 (#53) sigue pendiente y no hay un script unico de demo. Mientras tanto, la demo es el interpretador sobre los tres perfiles sinteticos contrastantes:
+La demo es una ventana Tkinter con los tres perfiles sinteticos contrastantes (dominante, brecha y plano). Guion de presentacion: `poc_slm/GUIA_DEMO.md`. E3-10 (#53) sigue pendiente.
+
+```bash
+python poc_slm/demo_local.py                          # modelo por defecto: savio-e3-9ed11dcc
+python poc_slm/demo_local.py --modelo qwen2.5:1.5b    # otro modelo ya instalado
+```
+
+- Necesita escritorio. "Generar en vivo" necesita Ollama con el modelo ya importado: la demo no descarga modelos ni cambia al base si falta.
+- Plan B sin Ollama: "Ver respuesta guardada" lee `salidas/e3/ajustado/` y la marca como GUARDADA; solo sirve con el modelo por defecto.
+- No escribe archivos ni corrige el texto del modelo. La auditoria que muestra es parcial y no sustituye la revision humana.
+
+Alternativa por consola, que si exporta las salidas:
 
 ```bash
 python poc_slm/interpretador.py --perfil perfiles/brutos/ejemplo-perfil-bruto-dominante.json --modelo savio-e3-9ed11dcc --salida-dir poc_slm/salidas/demo-e3
@@ -75,7 +86,7 @@ python poc_slm/interpretador.py --perfil perfiles/brutos/ejemplo-perfil-bruto-pl
 ```
 
 - `poc_slm/salidas/` esta en `.gitignore`. No usar `salidas/e3/base` ni `salidas/e3/ajustado` como `--salida-dir`: se sobrescribe evidencia.
-- Plan B sin Ollama: mostrar `salidas/e3/base/` (antes del ajuste) y `salidas/e3/ajustado/` (despues).
+- Para comparar sin Ollama: mostrar `salidas/e3/base/` (antes del ajuste) y `salidas/e3/ajustado/` (despues).
 - Sin el modelo ajustado, quitar `--modelo`: corre con el base, que cumple el formato pero no interpreta bien los puntajes.
 
 ## Tests
@@ -88,6 +99,7 @@ Son scripts de Python sin pytest; no hay lint ni typecheck. Desde la raiz, con e
 | `python poc_slm/test_guardrail_etico.py` | Aviso y guardrail no clinico (E3-03) | OK, 10 chequeos |
 | `python poc_slm/test_prompt_builder.py` | Prompt Builder semanal (E2-10) | OK, 12 chequeos |
 | `python benchmarks/test_rubrica_e3.py` | Rubrica y auditoria de citas (E3-09), con `unittest` | OK, 22 pruebas |
+| `python benchmarks/test_sintesis_e3.py` | Sintesis aislada, reauditoria y formulario de revision humana (E3-09), con `unittest` | OK, 42 pruebas |
 | `python docs/especificaciones/test_validar_perfiles_brutos.py` | Contrato de puntajes brutos (E3-04) | OK, 17 chequeos |
 | `python docs/especificaciones/test_validar_corpus_anonimizado.py` | Privacidad del corpus (E3-03) | OK, 15 chequeos |
 | `python poc_slm/test_feedback_tracker.py` | Feedback, KPIs e importacion de Moodle con filas de prueba (E2-11) | OK, 10 chequeos |
@@ -109,9 +121,9 @@ No existe ningun `test_*.py` que requiera Ollama, Docker o GPU. Estas son las co
 
 | Comprobacion | Necesita | Por que queda fuera |
 |---|---|---|
-| `interpretador.py` sin `--dry-run` y la demo E3 | Ollama; GGUF para el ajustado | El GGUF (~1 GB) no esta en git y la salida varia (temperatura 0.2) |
+| `interpretador.py` sin `--dry-run` y `demo_local.py` (ademas, escritorio) | Ollama; GGUF para el ajustado | El GGUF (~1 GB) no esta en git y la salida varia (temperatura 0.2) |
 | `recommender.py`, `prompt_builder.py` sin `--dry-run` y `prompts/pruebas-adversariales.md` | Ollama | Salida no determinista que se revisa leyendola |
-| `benchmarks/evaluar_e3.py`, `probar_refuerzo_e3.py` | Ollama y GGUF | Minutos u horas de CPU; generan evidencia por equipo |
+| `benchmarks/evaluar_e3.py`, `probar_refuerzo_e3.py`, `probar_sintesis_e3.py` sin `--dry-run` | Ollama y GGUF | Minutos u horas de CPU; generan evidencia por equipo |
 | `benchmarks/benchmark.py`, `e2_09_candidatos.py`, `e2_09_concurrencia.py` | Ollama; GPU NVIDIA en modo GPU | Miden el hardware: en un runner compartido la cifra no sirve |
 | `entrenamiento/probar_notebook_local.py` | Ollama, llama.cpp, PyTorch y stack de entrenamiento | Entrena, convierte y cuantiza un modelo |
 | `entrenamiento/ajuste_qlora_gguf.ipynb` y `notebook-e3-08-sft-qlora.ipynb` | GPU CUDA (Colab T4) | Los runners estandar no tienen GPU |
@@ -128,14 +140,15 @@ Tambien queda fuera, por otro motivo, `skills/archify/test/`: es codigo de terce
 - Todos los scripts corren desde la raiz del repo (rutas resueltas relativas a ella).
 - `SYSTEM_E3` y `perfil_legible()` de `interpretador.py` deben coincidir con `notebook-e3-08-sft-qlora.ipynb`: el modelo se entreno con ese formato. Si cambia uno, cambia el otro (lo verifica `test_interpretador.py`) y hay que reentrenar.
 - `docs/especificaciones/contrato_bruto.py` (rangos) y `poc_slm/guardrail_etico.py` (aviso) son codigo compartido por backend, validadores y corpus; tras tocarlos, correr todos los tests.
-- `benchmarks/evaluar_e3.py` importa de `benchmark.py`, `rubrica_e3.py` e `interpretador.py`. `test_rubrica_e3.py` lo importa a su vez, por eso necesita `psutil` y `requests`.
+- `benchmarks/evaluar_e3.py` importa de `benchmark.py`, `rubrica_e3.py` e `interpretador.py`. `test_rubrica_e3.py` y `test_sintesis_e3.py` lo importan a su vez, por eso necesitan `psutil` y `requests`.
+- `poc_slm/demo_local.py` reutiliza `interpretador.py` y `benchmarks/citas_json_e3.py`; ningun test la cubre. Si cambia la interfaz de esos modulos, abrir la demo.
 - Inferencia E3 siempre en CPU: `num_gpu=0` va en el Modelfile y en cada solicitud. El interpretador usa `num_predict=1200` (tercer tope, tambien a proposito).
 - El hash del corpus se calcula sobre bytes: si Git convierte LF a CRLF cambia el SHA-256 y `reauditar_e3.py` se detiene. No editar los hashes guardados.
 - `python fichas/construir_fichas.py` descarga datos y reescribe `fichas_interpretativas.json` de inmediato; no tiene `--help`.
 
 ## Estructura y convenciones
 
-- `poc_slm/` scripts de inferencia. E1: `recommender.py` + `eventos/<escenario>.json` (valores validos de `--escenario`). E2: `prompt_builder.py`, `feedback_tracker.py`, `recursos/`. E3: `interpretador.py`, `importar_gguf.py`, `lectura_baremos.py`, `guardrail_etico.py`.
+- `poc_slm/` scripts de inferencia. E1: `recommender.py` + `eventos/<escenario>.json` (valores validos de `--escenario`). E2: `prompt_builder.py`, `feedback_tracker.py`, `recursos/`. E3: `interpretador.py`, `demo_local.py`, `importar_gguf.py`, `lectura_baremos.py`, `guardrail_etico.py`.
 - `perfiles/` `brutos/` (3 ejemplos sinteticos para E3), `sinteticos/` (150 perfiles generados), `reales/` (solo local) y, en la raiz, ejemplos de E2 en escala 1.0-5.0.
 - `datos/corpus/` corpus de entrenamiento E3-06 (150 registros sinteticos); `datos/curso/` reportes del corpus del curso del profesor, que es otro y no se mezcla.
 - `fichas/` 121 fichas interpretativas con fuente; `scripts/` generacion del corpus E3-06 y extraccion del curso.
