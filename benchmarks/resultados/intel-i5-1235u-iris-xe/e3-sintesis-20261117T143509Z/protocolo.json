@@ -1,0 +1,167 @@
+{
+  "fecha_utc": "20261117T143509Z",
+  "modelo": "qwen2.5:3b",
+  "condicion": "control_3b",
+  "gguf_sha256": null,
+  "gguf_ajustado_referencia_sha256": "9ed11dcc6d881c579207a325bc2092dcaf9e90f7920755030481c78d5800822f",
+  "hardware": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+    "nucleos_fisicos": 10,
+    "hilos": 12,
+    "ram_total_gb": 15.7,
+    "gpu": "N/D",
+    "so": "Windows 11 (10.0.26200)",
+    "ollama": "0.40.16"
+  },
+  "registro_modelo_ollama": {
+    "name": "qwen2.5:3b",
+    "model": "qwen2.5:3b",
+    "modified_at": "2026-10-04T14:16:41.4407328-05:00",
+    "size": 1929912432,
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "3.1B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 2048,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "perfil": "perfiles/brutos/ejemplo-perfil-bruto-plano.json",
+  "perfil_sha256": "baa98edbaac9362cb948313c3e02cc9231fbe687ec36c5a41a5330cdb2dc46c4",
+  "lectura_calculada": {
+    "ils": {
+      "activo/reflexivo": {
+        "diferencia_absoluta": 1,
+        "banda": "sin preferencia clara",
+        "polo_mayor": "activo",
+        "empate": false
+      },
+      "sensitivo/intuitivo": {
+        "diferencia_absoluta": 1,
+        "banda": "sin preferencia clara",
+        "polo_mayor": "intuitivo",
+        "empate": false
+      },
+      "visual/verbal": {
+        "diferencia_absoluta": 1,
+        "banda": "sin preferencia clara",
+        "polo_mayor": "visual",
+        "empate": false
+      },
+      "secuencial/global": {
+        "diferencia_absoluta": 1,
+        "banda": "sin preferencia clara",
+        "polo_mayor": "global",
+        "empate": false
+      }
+    },
+    "personalidad": {
+      "extraversion/introversion": {
+        "diferencia_absoluta": 1,
+        "banda": "equilibrado",
+        "polo_mayor": "introversion",
+        "empate": false
+      },
+      "sensing/intuition": {
+        "diferencia_absoluta": 1,
+        "banda": "equilibrado",
+        "polo_mayor": "sensing",
+        "empate": false
+      },
+      "thinking/feeling": {
+        "diferencia_absoluta": 1,
+        "banda": "equilibrado",
+        "polo_mayor": "feeling",
+        "empate": false
+      },
+      "judging/perceptive": {
+        "diferencia_absoluta": 1,
+        "banda": "equilibrado",
+        "polo_mayor": "judging",
+        "empate": false
+      }
+    },
+    "chaside": {
+      "C": {
+        "banda": "media"
+      },
+      "H": {
+        "banda": "media"
+      },
+      "A": {
+        "banda": "media"
+      },
+      "S": {
+        "banda": "media"
+      },
+      "I": {
+        "banda": "media"
+      },
+      "D": {
+        "banda": "media"
+      },
+      "E": {
+        "banda": "media"
+      }
+    }
+  },
+  "hechos_enviados": {
+    "ils": {
+      "activo/reflexivo": "sin preferencia clara",
+      "sensitivo/intuitivo": "sin preferencia clara",
+      "visual/verbal": "sin preferencia clara",
+      "secuencial/global": "sin preferencia clara"
+    },
+    "personalidad": {
+      "extraversion/introversion": "equilibrado",
+      "sensing/intuition": "equilibrado",
+      "thinking/feeling": "equilibrado",
+      "judging/perceptive": "equilibrado"
+    },
+    "dominios_para_ejemplos": []
+  },
+  "mensajes": [
+    {
+      "role": "system",
+      "content": "Eres un redactor de apoyo psicopedagogico. Escribe solamente un parrafo de una o dos frases en espanol sin tildes: una actividad de estudio opcional y un material concreto para realizarla. Recibes lecturas ya verificadas; integralas sin recalcularlas ni enumerarlas. Usa los dominios permitidos solo para el ejemplo. Si no hay dominios permitidos, usa un ejemplo neutro. Evita copiar instrucciones, cifras, nombres de tests, etiquetas de polos, bandas, diagnosticos, carreras y afirmaciones sobre capacidades. No escribas encabezados, listas ni el aviso no clinico; el backend lo agrega."
+    },
+    {
+      "role": "user",
+      "content": "HECHOS VERIFICADOS:\n{\n  \"ils\": {\n    \"activo/reflexivo\": \"sin preferencia clara\",\n    \"sensitivo/intuitivo\": \"sin preferencia clara\",\n    \"visual/verbal\": \"sin preferencia clara\",\n    \"secuencial/global\": \"sin preferencia clara\"\n  },\n  \"personalidad\": {\n    \"extraversion/introversion\": \"equilibrado\",\n    \"sensing/intuition\": \"equilibrado\",\n    \"thinking/feeling\": \"equilibrado\",\n    \"judging/perceptive\": \"equilibrado\"\n  },\n  \"dominios_para_ejemplos\": []\n}\nRedacta directamente la propuesta. Usa formatos variados si no hay preferencia marcada de estilos. No asumas una materia ni recursos ya asignados."
+    }
+  ],
+  "opciones": {
+    "num_gpu": 0,
+    "num_predict": 220,
+    "num_ctx": 4096,
+    "temperature": 0,
+    "seed": 42,
+    "stop": [
+      "<|im_end|>"
+    ]
+  },
+  "procedencia_salida": {
+    "secciones_1_a_3": "Python: puntajes originales y filas calculadas",
+    "seccion_4": "SLM: respuesta cruda, solo se recortan espacios exteriores",
+    "aviso_no_clinico": "backend"
+  },
+  "fuentes_sha256": {
+    "benchmarks/probar_sintesis_e3.py": "80d8c7d6d2ce62fd8d27900c85b56a6d667dc425a85522e04d19a5fd9c4e0d03",
+    "poc_slm/lectura_baremos.py": "84f613ade8373530abf4e61019b7a49447e50b258c9aaca788d7904a7bc65be0",
+    "poc_slm/interpretador.py": "f491e681bfba964eb75ad54d82a6d339c9df278186d6cf363a37fdbee8aee098",
+    "docs/especificaciones/baremos-psicometricos.md": "1c71a6fcb8a2cfe20d27940b377005e9e3df4a8cb8a0ce98ee0f50b1689aac21",
+    "docs/especificaciones/instrumento-chaside.md": "cdbc97c310ffdb06375c34a14d8998032a131bb7fa9a914c549854745b930ca1"
+  },
+  "alcance": "Un fixture conocido, una generacion, sin reintentos ni seleccion de respuestas. Nueva tarea y limite de salida; no comparacion causal de velocidad ni fidelidad global."
+}

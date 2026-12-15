@@ -1,0 +1,3 @@
+Una actividad de estudio opcional podría ser una sesión de brainstorming en grupo sobre un tema de actualidad que te interese, utilizando tanto la lógica como la creatividad para abordarlo desde diferentes perspectivas. 
+
+Para realizar esta actividad, podrías utilizar un diario digital donde anotes tus ideas, reflexiones y pensamientos sobre el tema elegido, incorporando tanto la lógica como la creatividad en tu análisis.

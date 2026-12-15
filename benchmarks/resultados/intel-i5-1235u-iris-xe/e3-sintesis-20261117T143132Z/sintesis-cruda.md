@@ -1,0 +1,1 @@
+Una actividad de estudio opcional podría ser una sesión de brainstorming en grupo sobre temas que interesen a los estudiantes, para desarrollar habilidades de pensamiento creativo y colaborativo. Para realizar esta actividad, podrías utilizar un espacio de trabajo físico o virtual donde los estudiantes puedan compartir ideas de manera segura y sin juzgar.

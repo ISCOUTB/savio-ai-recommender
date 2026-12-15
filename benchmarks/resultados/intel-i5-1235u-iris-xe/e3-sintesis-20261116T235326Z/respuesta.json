@@ -1,0 +1,76 @@
+{
+  "modelo": "qwen2.5:3b",
+  "condicion": "control_3b",
+  "gguf_sha256": null,
+  "gguf_ajustado_referencia_sha256": "9ed11dcc6d881c579207a325bc2092dcaf9e90f7920755030481c78d5800822f",
+  "perfil_id": "ejemplo-dominante",
+  "respuesta_ollama": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-11-16T23:53:59.7126122Z",
+    "response": "En la situaci\u00f3n proporcionada, donde no hay preferencia marcada en los dominios de aprendizaje, una actividad de estudio opcional podr\u00eda ser una investigaci\u00f3n en profundidad sobre un tema de Ensenanzas Tecnicas o Ciencias Experimentales que el estudiante considere interesante. Este material concreto podr\u00eda ser un conjunto de art\u00edculos cient\u00edficos recientes sobre innovaciones en educaci\u00f3n t\u00e9cnica o estudios de caso sobre experimentos en ciencias, que el estudiante analizar\u00eda y discutir\u00eda en un informe.",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 19989940500,
+    "load_duration": 24445200,
+    "prompt_eval_count": 375,
+    "prompt_eval_cached_count": 3,
+    "prompt_eval_duration": 9515430000,
+    "eval_count": 111,
+    "eval_duration": 10440985000
+  },
+  "latencia_sintesis_s": 22.037254399998346,
+  "preparacion_hechos_s": 8.259999958681874e-05,
+  "tokens_por_s": 10.63118087038723,
+  "memoria": {
+    "ram_pico_rss_bytes": 2224652288,
+    "muestras_ram": 29,
+    "muestras_api_ps": 9,
+    "vram_modelo_max_bytes": 0,
+    "cpu_verificada": true,
+    "otros_modelos_cargados": [],
+    "errores_muestreo": [],
+    "api_ps_final": {
+      "models": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2168371280,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-11-16T19:03:59.7126122-05:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    },
+    "fuente_vram": "Ollama /api/ps size_vram; no medicion NVIDIA"
+  },
+  "validacion_parcial": {
+    "ok": false,
+    "estructura_ok": true,
+    "errores": [
+      "sintesis: no debe reclasificar numeros, bandas o polos; la lectura ya esta en las filas"
+    ],
+    "numeros_fuera_rango": [],
+    "errores_baremos": [
+      "sintesis: no debe reclasificar numeros, bandas o polos; la lectura ya esta en las filas"
+    ],
+    "revision_semantica_integral": "pendiente"
+  },
+  "revision_utilidad_y_fidelidad_integral": "pendiente",
+  "procedencia_salida": {
+    "secciones_1_a_3": "Python: puntajes originales y filas calculadas",
+    "seccion_4": "SLM: respuesta cruda, solo se recortan espacios exteriores",
+    "aviso_no_clinico": "backend"
+  }
+}

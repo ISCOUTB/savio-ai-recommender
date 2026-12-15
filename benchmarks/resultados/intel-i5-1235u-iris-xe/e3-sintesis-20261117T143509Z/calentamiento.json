@@ -1,0 +1,83 @@
+{
+  "respuesta": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-11-17T14:35:15.7991265Z",
+    "response": "\u00a1Listo! \u00bfEn qu\u00e9 puedo",
+    "done": true,
+    "done_reason": "length",
+    "context": [
+      151644,
+      8948,
+      198,
+      2610,
+      525,
+      1207,
+      16948,
+      11,
+      3465,
+      553,
+      54364,
+      14817,
+      13,
+      1446,
+      525,
+      264,
+      10950,
+      17847,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      1061,
+      75049,
+      1140,
+      78,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      39832,
+      852,
+      78,
+      0,
+      28286,
+      1702,
+      42288,
+      80815
+    ],
+    "total_duration": 4335977900,
+    "load_duration": 3157196000,
+    "prompt_eval_count": 33,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 663627000,
+    "eval_count": 8,
+    "eval_duration": 502125000
+  },
+  "api_ps": {
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "model": "qwen2.5:3b",
+        "size": 2168371280,
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "3.1B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-11-17T09:45:15.8008991-05:00",
+        "size_vram": 0,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  }
+}

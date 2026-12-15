@@ -1,0 +1,97 @@
+{
+  "fecha_utc": "20261117T143807Z",
+  "version": "sintesis-v2-resumen-ils",
+  "regla": "Solo resumen negativo global ILS cuando todos los ejes son neutros; los demas vetos originales se conservan.",
+  "limitaciones": "Revision parcial y posterior al ensayo. Indicios lexicos de actividad y recurso; no certifican utilidad, integracion ni fidelidad global. Criterio aplicado a todas las respuestas proporcionadas.",
+  "fuentes_sha256": {
+    "benchmarks/reauditar_sintesis_e3.py": "c44f241fb918d414207d32ca0eed551d2335b3981e26b6748df4cae0f552edf0",
+    "benchmarks/probar_sintesis_e3.py": "80d8c7d6d2ce62fd8d27900c85b56a6d667dc425a85522e04d19a5fd9c4e0d03",
+    "poc_slm/lectura_baremos.py": "84f613ade8373530abf4e61019b7a49447e50b258c9aaca788d7904a7bc65be0",
+    "poc_slm/interpretador.py": "f491e681bfba964eb75ad54d82a6d339c9df278186d6cf363a37fdbee8aee098"
+  },
+  "archivos_originales_sha256": {
+    "benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261117T143509Z/calentamiento.json": "620b9f1b85bf5769848d58047390bcc432e195ceb8c40aa31d54e765a1816a91",
+    "benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261117T143509Z/informe.md": "6755525e3fb7adf47ac3362db1e787a815016a9320218bd04cc6c808df139ca6",
+    "benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261117T143509Z/perfil-candidato.md": "fd3f3b06e7d6842f5b2f018d5653ae2a254ab1208496237bbb244372a4abc0bc",
+    "benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261117T143509Z/protocolo.json": "acee83ecc30d862044db6447dc756a2ee2e4ce18df408c6fada53ba825b716db",
+    "benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261117T143509Z/respuesta.json": "82c850213b68118e1c46f790a68d707c5b2d0082a198cff25c9274ccb8c81a80",
+    "benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261117T143509Z/sintesis-cruda.md": "78bd214c575d4489be858734ba1afb478e8fea66dbec1921579b6001a44bdf44"
+  },
+  "casos": [
+    {
+      "ensayo_origen": "benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261117T143509Z",
+      "modelo": "qwen2.5:3b",
+      "validacion_original_guardada": {
+        "ok": true,
+        "estructura_ok": true,
+        "errores": [],
+        "numeros_fuera_rango": [],
+        "errores_baremos": [],
+        "revision_semantica_integral": "pendiente"
+      },
+      "revision_v2": {
+        "version": "sintesis-v2-resumen-ils",
+        "ok_contenido_parcial": false,
+        "errores": [
+          "sintesis: actividad no reconocida; requiere revision de la propuesta",
+          "sintesis: material no reconocido; requiere revision de la propuesta"
+        ],
+        "validacion_original_recalculada": {
+          "ok": true,
+          "estructura_ok": true,
+          "errores": [],
+          "numeros_fuera_rango": [],
+          "errores_baremos": [],
+          "revision_semantica_integral": "pendiente"
+        },
+        "resumen_ils_compatible_normalizado": [],
+        "resumen_ils_contradictorio_normalizado": [],
+        "resumen_ils_inconcluso_normalizado": [],
+        "actividad_reconocida": [],
+        "material_reconocido": [],
+        "estilo_ascii_original": false,
+        "revision_integral": "pendiente"
+      },
+      "mediciones_originales": {
+        "latencia_sintesis_s": 14.86372890000007,
+        "tokens_por_s": 14.025574720791969,
+        "memoria": {
+          "ram_pico_rss_bytes": 2240163840,
+          "muestras_ram": 18,
+          "muestras_api_ps": 6,
+          "vram_modelo_max_bytes": 0,
+          "cpu_verificada": true,
+          "otros_modelos_cargados": [],
+          "errores_muestreo": [],
+          "api_ps_final": {
+            "models": [
+              {
+                "name": "qwen2.5:3b",
+                "model": "qwen2.5:3b",
+                "size": 2168371280,
+                "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+                "details": {
+                  "parent_model": "",
+                  "format": "gguf",
+                  "family": "qwen2",
+                  "families": [
+                    "qwen2"
+                  ],
+                  "parameter_size": "3.1B",
+                  "quantization_level": "Q4_K_M"
+                },
+                "expires_at": "2026-11-17T09:45:32.7256712-05:00",
+                "size_vram": 0,
+                "context_length": 4096,
+                "runner": "llamacpp"
+              }
+            ]
+          },
+          "fuente_vram": "Ollama /api/ps size_vram; no medicion NVIDIA"
+        }
+      },
+      "sintesis_original_sha256": "78bd214c575d4489be858734ba1afb478e8fea66dbec1921579b6001a44bdf44",
+      "candidato_derivado": null
+    }
+  ]
+}
