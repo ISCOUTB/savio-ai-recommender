@@ -1,0 +1,68 @@
+# Tests que no necesitan Ollama, Docker ni GPU.
+# Las comprobaciones que si los necesitan, y por que quedan fuera, estan en
+# AGENTS.md, seccion "Verificaciones manuales fuera de CI".
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [master, "dev/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Instalar dependencias
+        id: deps
+        run: python -m pip install -r requirements.txt
+
+      # Un paso por test: si uno falla, los demas corren igual.
+      - name: Interpretador (E3-07)
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: python poc_slm/test_interpretador.py
+
+      - name: Guardrail etico (E3-03)
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: python poc_slm/test_guardrail_etico.py
+
+      - name: Prompt Builder (E2-10)
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: python poc_slm/test_prompt_builder.py
+
+      - name: Rubrica de evaluacion (E3-09)
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: python benchmarks/test_rubrica_e3.py
+
+      - name: Contrato de puntajes brutos (E3-04)
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: python docs/especificaciones/test_validar_perfiles_brutos.py
+
+      - name: Privacidad del corpus (E3-03)
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: python docs/especificaciones/test_validar_corpus_anonimizado.py
+
+      - name: Feedback tracker (E2-11)
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: python poc_slm/test_feedback_tracker.py
