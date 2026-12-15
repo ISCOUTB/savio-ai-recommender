@@ -1,0 +1,72 @@
+{
+  "modelo": "qwen2.5:3b",
+  "condicion": "control_3b",
+  "gguf_sha256": null,
+  "gguf_ajustado_referencia_sha256": "9ed11dcc6d881c579207a325bc2092dcaf9e90f7920755030481c78d5800822f",
+  "perfil_id": "ejemplo-brecha",
+  "respuesta_ollama": {
+    "model": "qwen2.5:3b",
+    "created_at": "2026-11-17T14:31:54.7399875Z",
+    "response": "Una actividad de estudio opcional podr\u00eda ser una sesi\u00f3n de brainstorming en grupo sobre temas que interesen a los estudiantes, para desarrollar habilidades de pensamiento creativo y colaborativo. Para realizar esta actividad, podr\u00edas utilizar un espacio de trabajo f\u00edsico o virtual donde los estudiantes puedan compartir ideas de manera segura y sin juzgar.",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 11510556600,
+    "load_duration": 19002600,
+    "prompt_eval_count": 358,
+    "prompt_eval_cached_count": 3,
+    "prompt_eval_duration": 6350438000,
+    "eval_count": 71,
+    "eval_duration": 5135094000
+  },
+  "latencia_sintesis_s": 13.584774100000004,
+  "preparacion_hechos_s": 7.930000015221594e-05,
+  "tokens_por_s": 13.826426546427388,
+  "memoria": {
+    "ram_pico_rss_bytes": 2239705088,
+    "muestras_ram": 17,
+    "muestras_api_ps": 6,
+    "vram_modelo_max_bytes": 0,
+    "cpu_verificada": true,
+    "otros_modelos_cargados": [],
+    "errores_muestreo": [],
+    "api_ps_final": {
+      "models": [
+        {
+          "name": "qwen2.5:3b",
+          "model": "qwen2.5:3b",
+          "size": 2168371280,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M"
+          },
+          "expires_at": "2026-11-17T09:41:54.7399875-05:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ]
+    },
+    "fuente_vram": "Ollama /api/ps size_vram; no medicion NVIDIA"
+  },
+  "validacion_parcial": {
+    "ok": true,
+    "estructura_ok": true,
+    "errores": [],
+    "numeros_fuera_rango": [],
+    "errores_baremos": [],
+    "revision_semantica_integral": "pendiente"
+  },
+  "revision_utilidad_y_fidelidad_integral": "pendiente",
+  "procedencia_salida": {
+    "secciones_1_a_3": "Python: puntajes originales y filas calculadas",
+    "seccion_4": "SLM: respuesta cruda, solo se recortan espacios exteriores",
+    "aviso_no_clinico": "backend"
+  }
+}

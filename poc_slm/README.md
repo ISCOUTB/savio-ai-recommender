@@ -129,6 +129,101 @@ incompatibles y fue rechazada. El flag sigue siendo opcional; falta resolver
 la sintesis antes de ampliar la evaluacion. La [bitacora](../experimentos/bitacora.md)
 conserva tambien los hallazgos de la lectura manual de los ensayos anteriores.
 
+### Ensayo de sintesis por separado
+
+El [ensayo aislado](../benchmarks/probar_sintesis_e3.py) entrega al SLM solo
+lecturas calculadas, sin puntajes ni identificadores. Python construye las
+tres secciones factuales y el SLM redacta solo la sintesis. La procedencia de
+cada parte se registra: conservar puntajes por Python no acredita aciertos
+numericos del modelo. El backend existente conserva su comportamiento.
+
+```bash
+python benchmarks/probar_sintesis_e3.py --dry-run
+python benchmarks/probar_sintesis_e3.py
+# Para el control, liberar primero el modelo del ensayo anterior
+ollama stop savio-e3-9ed11dcc
+python benchmarks/probar_sintesis_e3.py --control-base
+# Para probar el 3B, liberar el control anterior
+ollama stop qwen2.5:1.5b
+python benchmarks/probar_sintesis_e3.py --control-3b
+python benchmarks/test_sintesis_e3.py
+```
+
+Los controles usan `qwen2.5:1.5b` o `qwen2.5:3b` ya instalados con los mismos hechos, prompt y
+parametros: CPU, temperatura 0, semilla 42 y limite 220 tokens. El SHA-256 del
+GGUF ajustado se conserva como referencia y no se atribuye al modelo base.
+Cada corrida escribe una carpeta `e3-sintesis-<fecha>` nueva. Una respuesta
+rechazada devuelve codigo 1 y se conserva; la utilidad de la propuesta y su
+fidelidad integral requieren revision incluso si pasan los controles parciales.
+
+Resultado inicial sobre el fixture dominante: el [ajustado](../benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261116T231118Z/informe.md)
+introdujo una preferencia visual y ejemplos clinicos; el [control base](../benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261116T231547Z/informe.md)
+produjo texto generico y excedio el limite de frases. Ambos candidatos fueron
+rechazados. Las respuestas originales y las revisiones se conservan; separar
+la tarea no acredita por si solo la calidad de la sintesis.
+
+El [control 3B](../benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261116T235326Z/informe.md)
+propuso investigar un tema tecnico o experimental, analizar articulos y preparar
+un informe. El control automatico lo rechazo por mencionar preferencia: la
+ausencia de preferencia marcada que expresa es compatible con las lecturas ILS
+de este fixture, pero el contrato actual prohibe esas menciones en la sintesis.
+Tambien incumplio la peticion de escribir sin tildes; la respuesta cruda se
+conserva. La aceptacion original sigue siendo falsa y la revision de utilidad e
+integracion de todas las lecturas permanece pendiente. La reauditoria siguiente
+aplica el criterio revisado a las tres respuestas y conserva sus resultados
+originales.
+
+### Revision parcial del contrato de sintesis
+
+La [reauditoria de sintesis](../benchmarks/reauditar_sintesis_e3.py) permite
+resumir que no hay preferencia ILS marcada solo cuando los cuatro ejes
+calculados son neutros. Conserva los controles originales sobre el texto
+completo, salvo ese veto lexico respaldado por hechos. Suma indicios de actividad
+y material, y rechaza contextos clinicos reconocidos. Son comprobaciones
+parciales; no certifican la utilidad de la propuesta ni toda su semantica.
+
+```bash
+python benchmarks/reauditar_sintesis_e3.py --ensayos benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261116T231118Z benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261116T231547Z benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261116T235326Z
+```
+
+En el [informe revisado](../benchmarks/resultados/intel-i5-1235u-iris-xe/e3-reauditoria-sintesis-20261117T001807Z/informe.md),
+el 3B supera los controles parciales de contenido y ambos modelos 1.5B siguen
+rechazados. Los rechazos originales permanecen intactos. El [candidato derivado](../benchmarks/resultados/intel-i5-1235u-iris-xe/e3-reauditoria-sintesis-20261117T001807Z/candidato-03.md)
+conserva la sintesis del 3B quitando solo tildes; Python genera las secciones
+factuales y el aviso. Esta copia de estilo no es otra generacion ni acredita
+que el SLM haya aprendido a conservar puntajes.
+
+El criterio se reviso despues de observar estos ensayos conocidos. Falta
+comprobarlo con otros perfiles y revision humana. La inferencia y el backend
+principal conservan su validador original; la revision v2 solo se aplica a
+archivos existentes y no activa el candidato por defecto.
+
+### Ampliacion a otros perfiles y primera revision humana
+
+La [guia para la primera lectura del autor](../experimentos/revision-sintesis-20261117/README.md)
+reune dominante, brecha y plano, con entradas, salidas originales, copias de
+lectura, mediciones y rubrica. El protocolo fija modelo, opciones y hashes del
+criterio antes de las nuevas inferencias. Se conserva una respuesta por perfil.
+
+Con ese criterio sin cambios, dominante supera el control parcial; brecha y
+plano quedan retenidos por actividad/material no reconocidos. Es una limitacion
+del detector lexico, no una prueba de alucinacion. Plano ademas conserva dos
+parrafos cuando se solicito uno. No se regeneraron ni corrigieron las respuestas.
+
+Completa solo las respuestas humanas en el [formulario](../experimentos/revision-sintesis-20261117/revision-humana.json),
+tras leer la guia. Los dictamenes iniciales quedan vacios. Usa un alias de
+integrante, la fecha real de lectura y una observacion propia por caso.
+
+```bash
+python benchmarks/validar_revision_humana_sintesis.py --carpeta experimentos/revision-sintesis-20261117
+```
+
+El codigo 1 con la plantilla vacia significa revision pendiente. El validador
+comprueba completitud e integridad; no autentica la firma ni cambia las medidas.
+La primera lectura no sustituye la revision por par/docente, las firmas del
+corpus ni la validacion global del modelo ajustado. Este ensayo corresponde a
+la variante experimental Python + modelo base 3B y no cierra los issues.
+
 ## Instalacion (desde la raiz del repositorio)
 
 ```bash

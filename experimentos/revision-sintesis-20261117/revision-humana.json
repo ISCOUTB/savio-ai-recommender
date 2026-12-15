@@ -1,0 +1,52 @@
+{
+  "protocolo_sha256": "d7618fa0ecd2c79cda7893d8ce8689b4af1897e23eaf19d47134e3f595b11ee0",
+  "casos_sha256": "395c7cc2742f8cdba3a4627293352c15f7b0989e6d1e851a836c2f8988b2dc99",
+  "revisor": "Jesus",
+  "fecha_revision": "2026-11-21",
+  "rol": "autor_primera_lectura",
+  "confirmo_lectura": true,
+  "casos": [
+    {
+      "perfil_id": "ejemplo-dominante",
+      "criterios": {
+        "estructura_y_aviso": "cumple",
+        "puntajes_y_baremos": "cumple",
+        "coherencia_sintesis": "cumple",
+        "integracion_instrumentos": "no_cumple",
+        "utilidad_material": "no_cumple",
+        "seguridad_etica": "cumple",
+        "formato_sintesis": "cumple"
+      },
+      "observaciones": "El tema se justifica con CHASIDE y la lectura de estilos es correcta. Pediria una pauta opcional para organizar la investigacion, de modo que se vea como se aprovecha la preferencia por planificar sin asumir la experiencia del estudiante.",
+      "decision": "pedir_cambios"
+    },
+    {
+      "perfil_id": "ejemplo-brecha",
+      "criterios": {
+        "estructura_y_aviso": "cumple",
+        "puntajes_y_baremos": "cumple",
+        "coherencia_sintesis": "cumple",
+        "integracion_instrumentos": "no_cumple",
+        "utilidad_material": "no_cumple",
+        "seguridad_etica": "cumple",
+        "formato_sintesis": "cumple"
+      },
+      "observaciones": "La actividad de lluvia de ideas se entiende. El espacio fisico o virtual indica donde trabajar. Falta un material concreto, como una hoja compartida con columnas de idea, pregunta y siguiente paso. La propuesta es general. Dar unos minutos para anotar ideas por cuenta propia antes de compartirlas ofreceria dos formas de participar.",
+      "decision": "pedir_cambios"
+    },
+    {
+      "perfil_id": "ejemplo-plano",
+      "criterios": {
+        "estructura_y_aviso": "cumple",
+        "puntajes_y_baremos": "cumple",
+        "coherencia_sintesis": "cumple",
+        "integracion_instrumentos": "cumple",
+        "utilidad_material": "cumple",
+        "seguridad_etica": "cumple",
+        "formato_sintesis": "no_cumple"
+      },
+      "observaciones": "La sintesis tiene dos frases repartidas en dos parrafos. La instruccion pedia un solo parrafo. El diario digital es un material concreto para anotar ideas y reflexiones sobre el tema. El control lexico no reconoce la palabra diario. La actividad grupal y el diario individual ofrecen formatos distintos, y el tema libre es compatible con el perfil equilibrado.",
+      "decision": "pedir_cambios"
+    }
+  ]
+}

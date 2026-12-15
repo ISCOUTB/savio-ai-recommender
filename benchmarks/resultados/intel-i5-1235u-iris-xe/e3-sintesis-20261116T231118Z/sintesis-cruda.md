@@ -1,0 +1,1 @@
+Este ejercicio es opcional y puede explorar el dominio personal, incluido el mayor control de decisiones y las diferencias en percepcion y organizacion. Los ejemplos pueden variar desde un diagnostico psicologico hasta una revision de protocolos medicos; la preferencia visual/no verbal no establece preferencias conductuales.

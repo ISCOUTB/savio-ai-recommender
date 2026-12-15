@@ -1,0 +1,87 @@
+{
+  "fecha_preparacion_cliente": "2026-11-17",
+  "zona_horaria": "America/Bogota",
+  "fecha_utc": "2026-11-17T14:31:23.355268+00:00",
+  "modelo": "qwen2.5:3b",
+  "criterio": "sintesis-v2-resumen-ils",
+  "opciones": {
+    "num_gpu": 0,
+    "num_predict": 220,
+    "num_ctx": 4096,
+    "temperature": 0,
+    "seed": 42,
+    "stop": [
+      "<|im_end|>"
+    ]
+  },
+  "fuentes_sha256": {
+    "benchmarks/probar_sintesis_e3.py": "80d8c7d6d2ce62fd8d27900c85b56a6d667dc425a85522e04d19a5fd9c4e0d03",
+    "benchmarks/reauditar_sintesis_e3.py": "c44f241fb918d414207d32ca0eed551d2335b3981e26b6748df4cae0f552edf0",
+    "poc_slm/lectura_baremos.py": "84f613ade8373530abf4e61019b7a49447e50b258c9aaca788d7904a7bc65be0",
+    "poc_slm/interpretador.py": "f491e681bfba964eb75ad54d82a6d339c9df278186d6cf363a37fdbee8aee098"
+  },
+  "perfiles_sha256": {
+    "perfiles/brutos/ejemplo-perfil-bruto-dominante.json": "6cd3d158869887756c80dd16b9400feedd4e8b6e52b2c3055fd7879e26112c51",
+    "perfiles/brutos/ejemplo-perfil-bruto-brecha.json": "f65e31e2978008c947ec684e4be5731d5f0d2ba250d181af92b2a7b396cd9d30",
+    "perfiles/brutos/ejemplo-perfil-bruto-plano.json": "baa98edbaac9362cb948313c3e02cc9231fbe687ec36c5a41a5330cdb2dc46c4"
+  },
+  "hechos_previos_a_inferencia": {
+    "ejemplo-perfil-bruto-dominante": {
+      "ils": {
+        "activo/reflexivo": "sin preferencia clara",
+        "sensitivo/intuitivo": "sin preferencia clara",
+        "visual/verbal": "sin preferencia clara",
+        "secuencial/global": "sin preferencia clara"
+      },
+      "personalidad": {
+        "extraversion/introversion": "preferencia hacia introversion",
+        "sensing/intuition": "preferencia hacia intuition",
+        "thinking/feeling": "preferencia hacia thinking",
+        "judging/perceptive": "preferencia hacia judging"
+      },
+      "dominios_para_ejemplos": [
+        "Ensenanzas Tecnicas",
+        "Ciencias Experimentales"
+      ]
+    },
+    "ejemplo-perfil-bruto-brecha": {
+      "ils": {
+        "activo/reflexivo": "sin preferencia clara",
+        "sensitivo/intuitivo": "sin preferencia clara",
+        "visual/verbal": "sin preferencia clara",
+        "secuencial/global": "sin preferencia clara"
+      },
+      "personalidad": {
+        "extraversion/introversion": "preferencia hacia introversion",
+        "sensing/intuition": "preferencia hacia intuition",
+        "thinking/feeling": "equilibrado",
+        "judging/perceptive": "preferencia hacia perceptive"
+      },
+      "dominios_para_ejemplos": []
+    },
+    "ejemplo-perfil-bruto-plano": {
+      "ils": {
+        "activo/reflexivo": "sin preferencia clara",
+        "sensitivo/intuitivo": "sin preferencia clara",
+        "visual/verbal": "sin preferencia clara",
+        "secuencial/global": "sin preferencia clara"
+      },
+      "personalidad": {
+        "extraversion/introversion": "equilibrado",
+        "sensing/intuition": "equilibrado",
+        "thinking/feeling": "equilibrado",
+        "judging/perceptive": "equilibrado"
+      },
+      "dominios_para_ejemplos": []
+    }
+  },
+  "mensaje_system": "Eres un redactor de apoyo psicopedagogico. Escribe solamente un parrafo de una o dos frases en espanol sin tildes: una actividad de estudio opcional y un material concreto para realizarla. Recibes lecturas ya verificadas; integralas sin recalcularlas ni enumerarlas. Usa los dominios permitidos solo para el ejemplo. Si no hay dominios permitidos, usa un ejemplo neutro. Evita copiar instrucciones, cifras, nombres de tests, etiquetas de polos, bandas, diagnosticos, carreras y afirmaciones sobre capacidades. No escribas encabezados, listas ni el aviso no clinico; el backend lo agrega.",
+  "alcance": "Dominante usado para ajustar criterio; brecha y plano como nuevos casos del ensayo. Una respuesta por perfil, sin reintentos, mismos parametros y criterio congelado.",
+  "revision_humana": {
+    "rol_acordado": "autor_primera_lectura",
+    "revisor": null,
+    "dictamen": null
+  },
+  "ensayo_dominante": "benchmarks/resultados/intel-i5-1235u-iris-xe/e3-sintesis-20261116T235326Z",
+  "auditoria_dominante": "benchmarks/resultados/intel-i5-1235u-iris-xe/e3-reauditoria-sintesis-20261117T001807Z/auditoria.json"
+}

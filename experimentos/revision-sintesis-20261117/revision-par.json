@@ -1,0 +1,26 @@
+{
+  "protocolo_sha256": "d7618fa0ecd2c79cda7893d8ce8689b4af1897e23eaf19d47134e3f595b11ee0",
+  "casos_sha256": "395c7cc2742f8cdba3a4627293352c15f7b0989e6d1e851a836c2f8988b2dc99",
+  "primera_lectura": "revision-humana.json",
+  "revisor": null,
+  "rol": null,
+  "fecha_revision": null,
+  "confirmo_lectura": null,
+  "casos": [
+    {
+      "perfil_id": "ejemplo-dominante",
+      "observaciones": null,
+      "decision": null
+    },
+    {
+      "perfil_id": "ejemplo-brecha",
+      "observaciones": null,
+      "decision": null
+    },
+    {
+      "perfil_id": "ejemplo-plano",
+      "observaciones": null,
+      "decision": null
+    }
+  ]
+}
