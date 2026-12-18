@@ -298,14 +298,11 @@ def cargar_recomendaciones(semana: int, archivo: Path | None = None) -> dict:
     """Carga el registro del Prompt Builder (E2-10) e indexa por estudiante_id.
 
     Acepta JSON Lines (`semana_<n>.jsonl`) y tambien un archivo JSON individual
-    o lista de objetos (como la salida de `--guardar-json`). Cada registro debe
-    traer al menos recomendacion_id, estudiante_id, semana y recurso_elegido
-    (o recurso_id por compatibilidad). Si hay varios para el mismo estudiante
-    gana el ultimo.
+    (como la salida de `--guardar-json`). Cada registro debe traer al menos
+    recomendacion_id, estudiante_id, semana y recurso_elegido (o recurso_id por
+    compatibilidad). Si hay varios para el mismo estudiante gana el ultimo.
     """
     archivo = archivo or DIR_RECOMENDACIONES / f"semana_{semana}.jsonl"
-    if archivo.is_dir():
-        archivo = archivo / f"semana_{semana}.jsonl"
     if not archivo.exists():
         raise RuntimeError(
             f"no existe el registro de recomendaciones de E2-10: {archivo} "
@@ -321,8 +318,6 @@ def cargar_recomendaciones(semana: int, archivo: Path | None = None) -> dict:
     else:
         if isinstance(doc, dict):
             registros = [doc]
-        elif isinstance(doc, list):
-            registros = doc
         else:
             raise ValueError(f"formato de recomendaciones no soportado en {archivo}")
     indice = {}
@@ -380,11 +375,9 @@ def importar_moodle(semana: int, actividad: str, archivo: Path, recomendaciones:
                 fecha=datetime.fromtimestamp(int(fila["timemodified"]), ZONA_BOGOTA),
                 **campos,
             )
-            clave = (evento["recomendacion_id"], evento["fecha"])
-            if clave in ya_importados:
+            if (evento["recomendacion_id"], evento["fecha"]) in ya_importados:
                 continue
             importados.append(registrar_feedback(evento, archivo, schema))
-            ya_importados.add(clave)
         except (ValueError, argparse.ArgumentTypeError) as e:
             print(f"[AVISO] {ref} omitida: {e}", file=sys.stderr)
             omitidos += 1
