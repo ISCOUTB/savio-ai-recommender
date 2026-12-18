@@ -17,7 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 BASE = Path(__file__).resolve().parent.parent.parent
 SCHEMA = BASE / "docs/especificaciones/perfil-estudiante.schema.json"
 PERFILES_DIR = BASE / "perfiles"
-SUBCARPETAS_EXCLUIDAS = {"brutos", "sinteticos"}
+SUBCARPETAS_EXCLUIDAS = {"brutos"}
 ARCHIVOS_EXCLUIDOS = {"estratos.json"}
 
 schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
@@ -145,9 +145,10 @@ def main():
         return 1
 
     if objetivo.is_dir():
-        # `perfiles/brutos/` (E3-04) y `perfiles/sinteticos/` (E3-06, que incluye
-        # metadatos como `estratos.json`) pertenecen a Entrega 3: este script solo
-        # cubre el contrato 1.0-5.0 de Entrega 2, que se conserva como historico.
+        # `perfiles/brutos/` pertenece al contrato de E3-04 y se valida con
+        # `validar-perfiles-brutos.py`; `estratos.json` guarda metadatos de
+        # estratificacion (no es un perfil). Este script solo cubre el contrato
+        # 1.0-5.0 de Entrega 2, que se conserva como historico.
         archivos = sorted(
             ruta
             for ruta in objetivo.rglob("*.json")

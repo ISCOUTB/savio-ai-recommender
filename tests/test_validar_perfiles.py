@@ -1,7 +1,7 @@
 """Pruebas del validador de perfiles de Entrega 2 (validar-perfiles.py).
 
 Uso (desde la raiz del repositorio):
-    pytest tests/test_validar_perfiles.py
+    python -m pytest tests/test_validar_perfiles.py
 """
 
 import copy
@@ -92,17 +92,31 @@ def test_ignora_estratos_en_subcarpeta_sinteticos(tmp_path: Path):
     assert "estratos.json" not in res.stdout
 
 
-def test_ignora_subcarpetas_de_entrega_3(tmp_path: Path):
+def test_valida_otros_json_en_sinteticos_e_ignora_brutos(tmp_path: Path):
     escribir_json(tmp_path / "perfil-valido.json", copy.deepcopy(PERFIL_VALIDO))
     escribir_json(tmp_path / "brutos" / "perfil-bruto.json", {"id": "BRUTO-001", "origen": "sintetico"})
-    escribir_json(tmp_path / "sinteticos" / "resumen.json", {"semilla": 2026, "n": 0})
+    escribir_json(tmp_path / "sinteticos" / "estratos.json", copy.deepcopy(ESTRATOS_METADATOS))
+    perfil_sintetico = copy.deepcopy(PERFIL_VALIDO)
+    perfil_sintetico["estudiante_id"] = "sint-001"
+    escribir_json(tmp_path / "sinteticos" / "perfil-sintetico.json", perfil_sintetico)
 
     res = ejecutar_validador(tmp_path)
 
     assert res.returncode == 0, res.stdout + res.stderr
-    assert "Resumen: 1/1 validos" in res.stdout
+    assert "Resumen: 2/2 validos" in res.stdout
+    assert "perfil-sintetico.json: OK" in res.stdout
     assert "perfil-bruto.json" not in res.stdout
-    assert "resumen.json" not in res.stdout
+    assert "estratos.json" not in res.stdout
+
+
+def test_rechaza_json_invalido_en_sinteticos(tmp_path: Path):
+    escribir_json(tmp_path / "sinteticos" / "resumen.json", {"semilla": 2026, "n": 0})
+
+    res = ejecutar_validador(tmp_path)
+
+    assert res.returncode == 1
+    assert "resumen.json: INVALIDO (schema)" in res.stdout
+    assert "Resumen: 0/1 validos" in res.stdout
 
 
 def test_ignora_estratos_en_carpeta_objetivo_directa(tmp_path: Path):

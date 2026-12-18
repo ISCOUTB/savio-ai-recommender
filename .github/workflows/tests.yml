@@ -70,3 +70,7 @@ jobs:
       - name: Feedback tracker (E2-11)
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: python poc_slm/test_feedback_tracker.py
+
+      - name: Pruebas con pytest
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: python -m pytest tests/ -q
