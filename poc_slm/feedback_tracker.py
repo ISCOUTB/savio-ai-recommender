@@ -282,22 +282,48 @@ def respuesta_moodle_a_campos(fila: dict) -> dict:
     return campos
 
 
+def _recurso_de_recomendacion(rec: dict) -> str:
+    """Extrae el identificador del recurso desde una recomendacion de E2-10.
+
+    Prompt Builder (E2-10) escribe `recurso_elegido`; se acepta `recurso_id`
+    como respaldo para registros legados.
+    """
+    recurso = rec.get("recurso_elegido") or rec.get("recurso_id")
+    if not isinstance(recurso, str) or not recurso.strip():
+        raise ValueError("la recomendacion no contiene 'recurso_elegido' ni 'recurso_id'")
+    return recurso.strip()
+
+
 def cargar_recomendaciones(semana: int, archivo: Path | None = None) -> dict:
     """Carga el registro del Prompt Builder (E2-10) e indexa por estudiante_id.
 
-    Cada linea debe traer al menos recomendacion_id, estudiante_id, semana y recurso_id
-    (seccion 7.1 de feedback-loop.md). Si hay varias para el mismo estudiante gana la ultima.
+    Acepta JSON Lines (`semana_<n>.jsonl`) y tambien un archivo JSON individual
+    (como la salida de `--guardar-json`). Cada registro debe traer al menos
+    recomendacion_id, estudiante_id, semana y recurso_elegido (o recurso_id por
+    compatibilidad). Si hay varios para el mismo estudiante gana el ultimo.
     """
     archivo = archivo or DIR_RECOMENDACIONES / f"semana_{semana}.jsonl"
     if not archivo.exists():
-        raise RuntimeError(f"no existe el registro de recomendaciones de E2-10: {archivo}")
+        raise RuntimeError(
+            f"no existe el registro de recomendaciones de E2-10: {archivo} "
+            "(ejecuta poc_slm/prompt_builder.py o pasa --recomendaciones)"
+        )
+    texto = archivo.read_text(encoding="utf-8").strip()
+    if not texto:
+        return {}
+    try:
+        doc = json.loads(texto)
+    except json.JSONDecodeError:
+        registros = [json.loads(linea) for linea in texto.splitlines() if linea.strip()]
+    else:
+        if isinstance(doc, dict):
+            registros = [doc]
+        else:
+            raise ValueError(f"formato de recomendaciones no soportado en {archivo}")
     indice = {}
-    with archivo.open(encoding="utf-8") as f:
-        for linea in f:
-            if linea.strip():
-                rec = json.loads(linea)
-                if rec.get("semana") == semana:
-                    indice[rec["estudiante_id"]] = rec
+    for rec in registros:
+        if isinstance(rec, dict) and rec.get("semana") == semana and rec.get("estudiante_id"):
+            indice[rec["estudiante_id"]] = rec
     return indice
 
 
@@ -307,7 +333,8 @@ def importar_moodle(semana: int, actividad: str, archivo: Path, recomendaciones:
 
     - estudiante_id = campo "Numero de ID" (idnumber) del usuario en Moodle, el mismo
       seudonimo del perfil (E2-07); sin idnumber se usa `moodle-<userid>`.
-    - recomendacion_id y recurso_id salen del registro de E2-10 para (estudiante, semana).
+    - recomendacion_id y recurso_elegido (respaldo: recurso_id) salen del registro de
+      E2-10 para (estudiante, semana) y se guardan en el evento de feedback como `recurso_id`.
     - Es idempotente: una respuesta ya importada (misma recomendacion y fecha) no se repite.
       Si el estudiante edita su respuesta en Moodle, cambia la fecha y entra como evento nuevo.
 
@@ -336,11 +363,15 @@ def importar_moodle(semana: int, actividad: str, archivo: Path, recomendaciones:
             continue
         try:
             campos = respuesta_moodle_a_campos(fila)
+            recomendacion_id = rec.get("recomendacion_id")
+            if not isinstance(recomendacion_id, str) or not recomendacion_id.strip():
+                raise ValueError("la recomendacion no contiene 'recomendacion_id'")
+            recurso_id = _recurso_de_recomendacion(rec)
             evento = construir_evento(
-                recomendacion_id=rec["recomendacion_id"],
+                recomendacion_id=recomendacion_id.strip(),
                 estudiante_id=estudiante_id,
                 semana=semana,
-                recurso_id=rec["recurso_id"],
+                recurso_id=recurso_id,
                 fecha=datetime.fromtimestamp(int(fila["timemodified"]), ZONA_BOGOTA),
                 **campos,
             )

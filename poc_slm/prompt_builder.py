@@ -49,6 +49,7 @@ TEMPERATURA_DEFAULT = 0.4  # Decision estable; el benchmark de Entrega 1 usa 0.7
 SYSTEM_PROMPT_PATH = RAIZ / "prompts" / "system_prompt_recomendacion.md"
 SCHEMA_PERFIL = RAIZ / "docs" / "especificaciones" / "perfil-estudiante.schema.json"
 SCHEMA_RECURSO = RAIZ / "docs" / "especificaciones" / "recurso-semanal.schema.json"
+DIR_RECOMENDACIONES = RAIZ / "poc_slm" / "recomendaciones"
 
 ETIQUETAS_ESTILOS = {
     "activo_reflexivo": ("activo", "reflexivo"),
@@ -541,6 +542,16 @@ def guardar_json(datos: dict, ruta: Path) -> None:
     print(f"JSON guardado en: {ruta}")
 
 
+def registrar_recomendacion(datos: dict, directorio: Path | None = None) -> Path:
+    """Agrega la recomendacion al registro semanal semana_<n>.jsonl que consume E2-11."""
+    carpeta = directorio if directorio is not None else DIR_RECOMENDACIONES
+    ruta = carpeta / f"semana_{datos['semana']}.jsonl"
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    with ruta.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(datos, ensure_ascii=False) + "\n")
+    return ruta
+
+
 def guardar_markdown(texto: str, datos: dict, ruta: Path) -> None:
     """Guarda la respuesta del modelo con metadatos minimos."""
     ruta.parent.mkdir(parents=True, exist_ok=True)
@@ -580,6 +591,11 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="Imprime solo el JSON estructurado por stdout.")
     parser.add_argument("--guardar-md", default=None, help="Ruta donde guardar la respuesta en Markdown.")
     parser.add_argument("--guardar-json", default=None, help="Ruta donde guardar la recomendacion estructurada.")
+    parser.add_argument(
+        "--dir-recomendaciones",
+        default=None,
+        help="Carpeta donde se registra semana_<n>.jsonl para E2-11 (default: poc_slm/recomendaciones).",
+    )
     args = parser.parse_args()
 
     perfil = cargar_perfil(Path(args.perfil))
@@ -640,6 +656,9 @@ def main() -> int:
         guardar_markdown(texto, salida, Path(args.guardar_md))
     if args.guardar_json:
         guardar_json(salida, Path(args.guardar_json))
+    if not errores:
+        directorio = Path(args.dir_recomendaciones) if args.dir_recomendaciones else None
+        registrar_recomendacion(salida, directorio)
 
     return 0 if not errores else 2
 

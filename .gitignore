@@ -5,6 +5,7 @@ venv/
 # Cache de Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # SO / editores
 Thumbs.db
@@ -35,6 +36,7 @@ fuentes/*.pptx
 
 # Salidas locales del Prompt Builder
 poc_slm/salidas/
+poc_slm/recomendaciones/
 
 # Feedback real de estudiantes (E2-11): no se versiona
 poc_slm/feedback/feedback.jsonl
