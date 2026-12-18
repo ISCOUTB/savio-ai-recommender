@@ -91,7 +91,7 @@ python poc_slm/interpretador.py --perfil perfiles/brutos/ejemplo-perfil-bruto-pl
 
 ## Tests
 
-Son scripts de Python sin pytest; no hay lint ni typecheck. Desde la raiz, con el entorno activo y `requirements.txt` instalado (codigo 0 = pasa):
+Son scripts de Python y pruebas con `pytest` en `tests/`; no hay lint ni typecheck. Desde la raiz, con el entorno activo y `requirements.txt` instalado (codigo 0 = pasa):
 
 | Comando | Cubre | Estado (2026-12-15) |
 |---|---|---|
@@ -103,6 +103,7 @@ Son scripts de Python sin pytest; no hay lint ni typecheck. Desde la raiz, con e
 | `python docs/especificaciones/test_validar_perfiles_brutos.py` | Contrato de puntajes brutos (E3-04) | OK, 17 chequeos |
 | `python docs/especificaciones/test_validar_corpus_anonimizado.py` | Privacidad del corpus (E3-03) | OK, 15 chequeos |
 | `python poc_slm/test_feedback_tracker.py` | Feedback, KPIs e importacion de Moodle con filas de prueba (E2-11) | OK, 10 chequeos |
+| `python -m pytest tests/` | Validador de perfiles E2 (`tests/test_validar_perfiles.py`) e importacion de Moodle (`tests/test_importar_moodle.py`, al integrarse) | OK, 6 pruebas (2026-12-18) |
 
 Ninguno necesita Ollama, Docker ni GPU. `.github/workflows/tests.yml` los ejecuta en cada PR, hacia cualquier rama, y en cada push a `master` y `dev/**`, con Python 3.11 y 3.12; todos bloquean. Corre en `ubuntu-latest` y el equipo trabaja en Windows: los tests deben pasar en ambos, sin rutas fijas como `C:/...`. **Un test nuevo se agrega a esta tabla y al workflow.**
 
@@ -112,7 +113,7 @@ Validadores de datos y docs (no son tests y no corren en CI):
 python docs/validar-docs.py                             # enlaces y estructura; los avisos no cortan
 python docs/especificaciones/validar-perfiles-brutos.py
 python docs/especificaciones/validar-corpus-anonimizado.py --entrada datos/corpus/corpus.jsonl
-python docs/especificaciones/validar-perfiles.py        # E2; hoy da 3/4: toma por perfil a perfiles/sinteticos/estratos.json
+python docs/especificaciones/validar-perfiles.py        # E2; 3/3 validos (ignora perfiles/brutos/ y estratos.json)
 ```
 
 ### Verificaciones manuales fuera de CI
