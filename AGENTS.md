@@ -19,6 +19,20 @@ PoC academica en espanol: subsistema de recomendacion con SLMs locales (Ollama, 
 - **Tambien son evidencia medida** (aplica la regla 3): `salidas/e3/` y las cifras y hashes de `experimentos/bitacora.md` y `datos/corpus/manifiesto*.json`.
 - **Salida no clinica:** toda interpretacion lleva el aviso de `poc_slm/guardrail_etico.py`, sin diagnosticos ni tipos MBTI de 4 letras.
 
+## Uso de IA y orquestacion
+
+### Autoria
+
+- **El autor es el humano:** el autor y responsable de cada cambio es la persona duena de la cuenta. Una IA nunca va como autor ni con `Co-Authored-By`.
+- **Trailer `Assisted-by`:** cada commit hecho con IA lleva `Assisted-by: AGENTE:MODELO` del agente que escribio ese codigo, no del que coordino o reviso (ej. `Assisted-by: Antigravity:Gemini`).
+- **Descripcion del PR:** dice quien implemento, quien coordino y reviso, y que el humano reviso y aprobo el cambio.
+
+### Orquestacion
+
+- **Brief obligatorio:** ningun coordinador despacha un worker sin un brief con: contexto, **lista cerrada** de archivos que puede editar, **fuera de alcance** explicito, verificaciones exactas (comandos) y formato del informe.
+- **El humano ve el brief antes:** el coordinador le muestra el brief al humano antes de enviarlo.
+- **El worker no publica:** nunca hace push, PR ni merge. El merge lo hace el humano.
+
 ## Idioma y estilo
 
 - Todo el contenido (docs, codigo, comentarios, commits) es en español y **sin tildes/ ni caracteres especiales** (`Descripcion`, `recomendacion`). Mantener esa convencion al editar.
