@@ -17,6 +17,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 BASE = Path(__file__).resolve().parent.parent.parent
 SCHEMA = BASE / "docs/especificaciones/perfil-estudiante.schema.json"
 PERFILES_DIR = BASE / "perfiles"
+SUBCARPETAS_EXCLUIDAS = {"brutos", "sinteticos"}
+ARCHIVOS_EXCLUIDOS = {"estratos.json"}
 
 schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
 jsonschema.Draft7Validator.check_schema(schema)
@@ -143,13 +145,14 @@ def main():
         return 1
 
     if objetivo.is_dir():
-        # `perfiles/brutos/` pertenece al contrato de E3-04 y se valida con
-        # `validar-perfiles-brutos.py`: este script solo cubre el contrato 1.0-5.0
-        # de Entrega 2, que se conserva como historico.
+        # `perfiles/brutos/` (E3-04) y `perfiles/sinteticos/` (E3-06, que incluye
+        # metadatos como `estratos.json`) pertenecen a Entrega 3: este script solo
+        # cubre el contrato 1.0-5.0 de Entrega 2, que se conserva como historico.
         archivos = sorted(
             ruta
             for ruta in objetivo.rglob("*.json")
-            if "brutos" not in ruta.relative_to(objetivo).parts
+            if ruta.name not in ARCHIVOS_EXCLUIDOS
+            and not (SUBCARPETAS_EXCLUIDAS & set(ruta.relative_to(objetivo).parts[:-1]))
         )
         origen = objetivo
     else:
